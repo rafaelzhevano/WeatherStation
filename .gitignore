@@ -1,0 +1,15 @@
+
+# File hasil kompilasi
+*.exe
+*.o
+*.obj
+
+# File sementara
+*.tmp
+*.log
+
+# Folder backup dan build
+WeatherStation_Backup/
+build/
+
+api_main_backup.cpp
