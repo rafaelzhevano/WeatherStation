@@ -1,0 +1,244 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeatherStation — Pemantauan Lingkungan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+<a class="brand" href="#overview">
+<b>W<span>.</span></b>
+<strong>weatherstation<small>SISTEM PEMANTAUAN LINGKUNGAN</small></strong>
+</a>
+
+<p class="side-label">MENU UTAMA</p>
+<nav>
+<a class="active" href="#overview">▦ &nbsp; Ringkasan</a>
+<a href="#sensors">⌁ &nbsp; Pembacaan Sensor</a>
+<a href="#management">⚙ &nbsp; Pengelolaan Sensor</a>
+<a href="#history">◷ &nbsp; Riwayat</a>
+<a href="#alerts">! &nbsp; Peringatan <i id="alert-count">0</i></a>
+</nav>
+
+<div class="side-bottom">
+<span class="dot"></span>
+<strong id="side-status">Menunggu koneksi API</strong>
+<small>STASIUN / WS-001</small>
+</div>
+</aside>
+
+<main id="overview">
+
+<header>
+<span>MENU UTAMA <b>/</b> RINGKASAN</span>
+<div>
+<small id="updated">Belum ada pembaruan</small>
+<button id="refresh">↻</button>
+<b class="avatar">WS</b>
+</div>
+</header>
+
+<section class="heading">
+<div>
+<p class="eyebrow">PEMANTAUAN LINGKUNGAN · <span id="date"></span></p>
+<h1>Cuaca, Data, dan <em>Informasi.</em></h1>
+<p class="intro">Pantau kondisi lingkungan melalui jaringan sensor stasiun cuaca.</p>
+</div>
+
+<div class="connection" id="connection">
+<span class="dot"></span>
+<div>
+<b>Menghubungkan</b>
+<small>MENYAMBUNG KE SISTEM</small>
+</div>
+</div>
+</section>
+
+<section class="hero">
+<div>
+<small>RINGKASAN STASIUN / 01</small>
+<h2>Kondisi Cuaca<br>Saat Ini.</h2>
+<p>Ringkasan pembacaan sensor dari stasiun cuaca. Data diperbarui saat backend terhubung.</p>
+</div>
+
+<div class="weather-art">
+<div class="sun"></div>
+<div class="cloud"></div>
+<div class="cloud c2"></div>
+<span>PENGAMATAN<br>LAPANGAN</span>
+</div>
+
+<div class="hero-meta">
+<small>STATUS STASIUN</small>
+<b id="station-status">—</b>
+<hr>
+<small>SENSOR AKTIF</small>
+<b><span id="active-sensors">0</span><sup> / 4</sup></b>
+</div>
+</section>
+
+<section id="sensors" class="section">
+<div class="section-title">
+<div>
+<small>PENGUKURAN LANGSUNG / 02</small>
+<h2>Pembacaan Sensor</h2>
+</div>
+<span>EMPAT KANAL — DATA SIMULASI</span>
+</div>
+
+<div class="sensors">
+
+<article>
+<div class="card-top"><b>°</b><small>SHT-001</small></div>
+<p>Suhu Udara</p>
+<strong><span id="temperature">—</span><small>°C</small></strong>
+<footer>SUHU UDARA <i id="temperature-state">TIDAK ADA DATA</i></footer>
+</article>
+
+<article>
+<div class="card-top"><b>％</b><small>HUM-001</small></div>
+<p>Kelembapan Relatif</p>
+<strong><span id="humidity">—</span><small>% RH</small></strong>
+<footer>KELEMBAPAN <i id="humidity-state">TIDAK ADA DATA</i></footer>
+</article>
+
+<article>
+<div class="card-top"><b>↗</b><small>PRS-001</small></div>
+<p>Tekanan Atmosfer</p>
+<strong><span id="pressure">—</span><small>hPa</small></strong>
+<footer>TEKANAN UDARA <i id="pressure-state">TIDAK ADA DATA</i></footer>
+</article>
+
+<article>
+<div class="card-top"><b>≋</b><small>ANG-001</small></div>
+<p>Kecepatan Angin</p>
+<strong><span id="wind">—</span><small>m/s</small></strong>
+<footer>KECEPATAN ANGIN <i id="wind-state">TIDAK ADA DATA</i></footer>
+</article>
+
+</div>
+</section>
+
+<section id="management" class="section">
+<div class="section-title">
+<div>
+<small>PUSAT KENDALI / 06</small>
+<h2>Pengelolaan Sensor</h2>
+</div>
+<span>PASANG · LEPAS · KALIBRASI · AMBANG BATAS</span>
+</div>
+
+<div class="management-intro">
+<p>Kelola pemasangan sensor, kalibrasi, dan ambang batas melalui backend C++.</p>
+<button id="reload-sensors" class="secondary-button" type="button">↻ Muat Ulang Daftar</button>
+</div>
+
+<div id="management-message" class="management-message">Memuat daftar sensor…</div>
+<div id="sensor-management-list" class="management-list">
+<p class="empty">Menunggu daftar sensor dari backend…</p>
+</div>
+</section>
+
+<section class="lower">
+
+<article class="panel">
+<div class="section-title">
+<div>
+<small>AKTIVITAS TERBARU / 03</small>
+<h2>Grafik Perubahan Suhu</h2>
+</div>
+<span>°C</span>
+</div>
+
+<div class="chart">
+<div class="ticks">
+<span>35</span>
+<span>30</span>
+<span>25</span>
+<span>20</span>
+</div>
+
+<svg viewBox="0 0 680 180" preserveAspectRatio="none">
+<path class="grid" d="M0 10H680 M0 63H680 M0 116H680 M0 169H680"/>
+<path id="area" class="area" d="M0 169L680 169Z"/>
+<path id="line" class="line" d="M0 100L680 100"/>
+<circle id="point" cx="680" cy="100" r="4"/>
+</svg>
+</div>
+
+<div class="chart-labels">
+<span>Awal</span>
+<span>Riwayat Pembacaan</span>
+<span>Terbaru</span>
+</div>
+
+<p class="empty" id="chart-empty">Grafik akan ditampilkan setelah riwayat tersedia.</p>
+</article>
+
+<article class="panel" id="alerts">
+<div class="section-title">
+<div>
+<small>PEMANTAUAN SISTEM / 04</small>
+<h2>Peringatan Terbaru</h2>
+</div>
+<b class="alert-icon">!</b>
+</div>
+
+<div id="alert-list" class="alert-list">
+<p class="empty">Belum ada informasi peringatan.</p>
+</div>
+
+<p class="note">Peringatan mengikuti ambang batas yang ditentukan pada sistem.</p>
+</article>
+
+</section>
+
+<section class="panel history" id="history">
+<div class="section-title">
+<div>
+<small>CATATAN PENGUKURAN / 05</small>
+<h2>Riwayat Pembacaan</h2>
+</div>
+<span>DATA TERBARU</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>WAKTU</th>
+<th>SENSOR</th>
+<th>HASIL PENGUKURAN</th>
+<th>LOKASI</th>
+<th>STATUS</th>
+</tr>
+</thead>
+
+<tbody id="history-body">
+<tr>
+<td colspan="5" class="empty">Menunggu data dari backend…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer class="page-foot">
+WEATHERSTATION · SISTEM PEMANTAUAN LINGKUNGAN
+<span>JARINGAN SENSOR SIMULASI · SISTEM C++</span>
+</footer>
+
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+
+</body>
+</html>
