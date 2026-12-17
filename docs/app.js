@@ -1,5 +1,5 @@
 
-const API_BASE = "http://192.168.1.9:8080/api";
+const API_BASE = "http://192.168.1.2:8080/api";
 
 const sensors = [
     ["temperature", "SHT-001", "temperature", "temperature-state", "°C"],
